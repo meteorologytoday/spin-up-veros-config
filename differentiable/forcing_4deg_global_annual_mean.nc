@@ -1,1 +1,1 @@
-../forcing_4deg_global_annual_mean.nc
+../original/forcing_4deg_global_annual_mean.nc

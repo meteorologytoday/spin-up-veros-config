@@ -1,1 +1,1 @@
-../ecmwf_4deg_monthly_nc4.nc
+../original/ecmwf_4deg_monthly_nc4.nc
