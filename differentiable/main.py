@@ -1,5 +1,5 @@
 # Couple JCM and Veros using JAX-ESM (JEM).
-
+import time
 import json
 import sys
 from pathlib import Path
@@ -61,6 +61,8 @@ print(f"Model info: {model!r}")
 # interval. Re-running this same command resumes from that checkpoint. A
 # chunk that fails the health check is still written (for debugging) but not
 # checkpointed, and the run stops there.
+
+start_time = time.perf_counter()
 result = jem.run_chunked(
     model,
     total_time=f"{args.total_simulation_days:d} days",
@@ -69,6 +71,9 @@ result = jem.run_chunked(
     output_averages=not args.do_not_average_time,
     checkpoint_interval=f"{args.checkpoint_interval * args.simulation_interval_days:d} days",
 )
+end_time = time.perf_counter()
+
+print(f"This run takes {end_time - start_time:.2f} seconds")
 
 if not result.completed:
     print(f"Error: the health check stopped the run at coupled step {result.steps_completed:d}.")

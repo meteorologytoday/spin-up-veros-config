@@ -1,6 +1,6 @@
 #!/bin/bash
 #
-#SBATCH --job-name=JEM-exp-freelst-freeswa
+#SBATCH --job-name=veros-spinup-contest
 #SBATCH --nodes 1
 #SBATCH --tasks 1
 #SBATCH --partition=gpu
@@ -16,8 +16,11 @@ echo "pwd: $(pwd)"
 eval "$( /home/tienyiao/miniconda3/bin/conda shell.bash hook 2> /dev/null)"
 conda activate jax
 
-source /home/tienyiao/.bashrc_jem
 echo "PYTHONPATH=$PYTHONPATH"
+
+for libname in veros jem jcm ; do
+    python3 -c "import ${libname}; print(f'Library ${libname} path: {${libname}.__file__:s}')"
+done
 
 export PYTHONHASHSEED=0
 
@@ -31,7 +34,7 @@ export PYTHONHASHSEED=0
 #[ -f $ckpt ] && python3 tools/upgrade_winton_checkpoint.py $ckpt
 
 time python3 main.py                                \
-    --total-simulation-days $(( 360 ))              \
+    --total-simulation-days $(( 360 * 10 ))         \
     --simulation-interval-days 30                   \
-    --checkpoint-interval 120                       \
+    --checkpoint-interval 360                       \
     --simulation-name test                          
