@@ -4,7 +4,7 @@ from global_4deg_no_cycle import GlobalFourDegreeSetup as setup
 
 path_files = "./"
 identifier = "spinup_200"
-run_len = 50 * 86400 * 360  # in seconds
+run_len = 1000 * 86400 * 360  # in seconds
 restart_name = "./Init_state.restart.h5"
 
 model = setup(
