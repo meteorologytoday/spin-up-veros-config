@@ -67,6 +67,7 @@ def build_model(
     *,
     start_datetime,
     coupling_timestep,
+    restart_name:str = "",
     debug_mode=False,
 ):
     """Build the Veros-only system
@@ -78,7 +79,9 @@ def build_model(
 
     """
 
-    ocn_model = GlobalFourDegreeSetup()
+    ocn_model = GlobalFourDegreeSetup(
+        restart_name=restart_name,
+    )
     ocn_model.setup()
     ocn_component = VerosComponent(ocn_model)
 

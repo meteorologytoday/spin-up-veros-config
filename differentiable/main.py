@@ -22,6 +22,7 @@ parser.add_argument("--simulation-name", type=str, help="Simulation name for out
 parser.add_argument("--debug-mode", action="store_true", help="Turn on debug mode. Detect NaN and enter breakpoint.")
 parser.add_argument("--do-not-average-time", action="store_true", help="Write instantaneous output instead of chunk averages.")
 parser.add_argument("--checkpoint-interval",type=int, help="Save a checkpoint every this many simulation intervals.", default=50)
+parser.add_argument("--h5-restart-file", type=str, help="The restart file of veros", default="")
 args = parser.parse_args()
 
 print(f"jem library is located at: {jem.__file__}")
@@ -41,12 +42,20 @@ output_dir.mkdir(exist_ok=True, parents=True)
 # equation of state from it); rewritten at every (re)start.
 (output_dir / "run_args.json").write_text(json.dumps(vars(args), indent=2) + "\n")
 
+restart_name = args.h5_restart_file
+if restart_name != "":
+    print("Restart file name: ", restart_name)
+else:
+    print("Restart file name is empty")
+
+
 # Build the coupled JCM + Veros + fake-land system. Packaged as a function
 # in `model_setup.py` so that other scripts (e.g. a jax.grad sensitivity
 # experiment) can build exactly the same model.
 model = build_model(
     start_datetime=start_datetime,
     coupling_timestep=coupling_timestep,
+    restart_name=restart_name,
     debug_mode=args.debug_mode,
 )
 
