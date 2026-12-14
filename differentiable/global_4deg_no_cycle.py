@@ -35,6 +35,10 @@ from veros.core.operators import at, update
 from veros.core.operators import numpy as npx
 from veros.variables import Variable
 
+from pathlib import Path
+script_dir = Path(__file__).resolve().parent
+
+
 class GlobalFourDegreeSetup(VerosSetup):
     """Global 4 degree model with 15 vertical levels.
 
@@ -159,7 +163,7 @@ class GlobalFourDegreeSetup(VerosSetup):
         )
 
     def _read_forcing(self, var):
-        with h5netcdf.File("./forcing_4deg_global_annual_mean.nc", "r") as infile:
+        with h5netcdf.File(script_dir / "forcing_4deg_global_annual_mean.nc", "r") as infile:
             var_obj = infile.variables[var]
             if var in ["q_net", "sst", "sss", "tau_x", "tau_y"]:
                 return npx.array(var_obj)[npx.newaxis].T
@@ -263,7 +267,7 @@ class GlobalFourDegreeSetup(VerosSetup):
         vs.tauy = update(vs.tauy, at[2:-2, 2:-2, :], self._read_forcing("tau_y"))
 
         # heat flux
-        with h5netcdf.File("./ecmwf_4deg_monthly_nc4.nc", "r") as ecmwf_data:
+        with h5netcdf.File(script_dir / "ecmwf_4deg_monthly_nc4.nc", "r") as ecmwf_data:
             qnec_var = ecmwf_data.variables["Q3"]
             qnec_var = npx.array(qnec_var).mean(axis=0)[npx.newaxis].T
             vs.qnec = update(vs.qnec, at[2:-2, 2:-2, :], qnec_var)

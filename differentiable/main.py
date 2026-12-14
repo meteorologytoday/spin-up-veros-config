@@ -17,7 +17,8 @@ from model_setup import build_model
 import argparse
 parser = argparse.ArgumentParser()
 parser.add_argument("--total-simulation-days", type=int, help="Total time of simulation in days", default=10)
-parser.add_argument("--simulation-interval-days", type=int, help="Simulation interval in days", default=73)
+parser.add_argument("--simulation-output-root", type=str, help="Simulation output root folder", default="output")
+parser.add_argument("--simulation-interval-days", type=int, help="Simulation interval in days", default=360)
 parser.add_argument("--simulation-name", type=str, help="Simulation name for output", default="default")
 parser.add_argument("--debug-mode", action="store_true", help="Turn on debug mode. Detect NaN and enter breakpoint.")
 parser.add_argument("--do-not-average-time", action="store_true", help="Write instantaneous output instead of chunk averages.")
@@ -36,7 +37,7 @@ start_datetime = jdt.to_datetime("2000-01-01")
 # Must be a whole multiple of Veros' dt_tracer (86400 s in global_4deg_no_cycle.py).
 coupling_timestep = jdt.to_timedelta(86400, "second")
 
-output_dir = (Path(f"output") / args.simulation_name).resolve()
+output_dir = (Path(args.simulation_output_root) / args.simulation_name).resolve()
 output_dir.mkdir(exist_ok=True, parents=True)
 # The run's options, for the diagnostics (e.g. diagnostics/mld.py reads the
 # equation of state from it); rewritten at every (re)start.
