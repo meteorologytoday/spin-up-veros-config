@@ -60,5 +60,10 @@ time python3 $diff_dir/main.py                       \
     --checkpoint-interval 12                         \
     --simulation-name test01_differentiable_run                          
 
+echo "========== Compare runs =========="
+python3 plot_output.py \
+    --simulation-differentiable $simulation_output_root/test01_differentiable_run \
+    --simulation-original       $simulation_output_root/test01_original_run       
+
 
 
