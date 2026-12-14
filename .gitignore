@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.tmp
+*.swp
+
+
+*.nc
+!data/*.nc
