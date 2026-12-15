@@ -85,6 +85,15 @@ def build_model(
     ocn_model.setup()
     ocn_component = VerosComponent(ocn_model)
 
+    # VerosComponent's constructor replaces `ocn_model.set_forcing` with a
+    # no-op and instead applies `carry["forcing"]`, which nobody fills here
+    # (it stays VerosForcing.zeros: no wind, no heat flux, no restoring).
+    # This is an ocean-only run, so put the setup's own forcing back. Veros
+    # calls set_forcing first thing in every step, and set_forcing_kernel
+    # overwrites every field jem writes (surface_taux/y, forc_tke_surface,
+    # forc_temp_surface, forc_salt_surface), so the zero forcing has no effect.
+    del ocn_model.set_forcing  # drop the instance-level no-op; class method is used again
+
     def interaction(components, time):
         ocn = components["ocn"]
         updated_components = dict(components, ocn=ocn)
