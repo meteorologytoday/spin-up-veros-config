@@ -1,0 +1,7 @@
+defaults:
+  - algo: NewtonKrylov
+
+output_root: ???
+casename: ???
+h5_restart_file: ""
+debug_mode: False

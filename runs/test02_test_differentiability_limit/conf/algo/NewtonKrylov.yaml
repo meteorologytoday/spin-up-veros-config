@@ -1,0 +1,3 @@
+name: NewtonKrylov
+tolerance: 1e-5
+total_simulation_days: 20
