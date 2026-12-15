@@ -43,6 +43,15 @@ for name, mask in masks.items():
     print(f"Mask name: {name:s}:")
     print("Ocean points: ", np.sum(mask) , " / ", mask.size)
 
+# Volume weights: the grid is a uniform 4x4 degree lon-lat grid, so a cell's
+# horizontal area is proportional to cos(lat); its thickness is dzt
+# (only in the differentiable output, indexed by depth -> zt).
+dzt = xr.open_mfdataset(f"{args.simulation_differentiable}/ocn*.nc")["dzt"]
+if "time" in dzt.dims:
+    dzt = dzt.isel(time=0)
+dzt = dzt.rename({"depth": "zt"}).assign_coords(zt=zt).load()
+volume_weights = (np.cos(np.deg2rad(yt)) * dzt).broadcast_like(mask_T.load())
+
 data = {
     "diff" : ds_diff,
     "orig" : ds_orig,
@@ -56,7 +65,7 @@ for name, ds in data.items():
     print(ds)
     for i, varname in enumerate(varnames):
         _ax = ax[i, 0]
-        _da = ds[varname].where(mask_T==1).weighted(ds.coords["xt"]*ds.coords["yt"]*ds.coords["zt"]).mean(dim=["xt", "yt", "zt"])
+        _da = ds[varname].where(mask_T==1).weighted(volume_weights).mean(dim=["xt", "yt", "zt"])
         _ax.plot(_da.to_numpy(), label=name)
         
         _ax.set_title(f"Variable name: {varname}") 
