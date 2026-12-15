@@ -15,7 +15,7 @@ set -euo pipefail
 diff_dir=differentiable
 orig_dir=original
 orig_veros_lib=/home/tienyiao/projects_local/project_jax-esm/veros-original
-diff_veros_lib= # use default
+diff_veros_lib="" # use default
 nvidia-smi
 
 echo "pwd: $(pwd)"
@@ -36,18 +36,14 @@ export PYTHONHASHSEED=0
 
 #export XLA_FLAGS="--xla_gpu_deterministic_ops=true"
 
-simulation_days=$(( 360 * 2 ))
+
+sim_years=1000
+simulation_days=$(( 360 * $sim_years ))
 simulation_output_root=output
 
-echo "========== Original Run =========="
-export PYTHONPATH=$orig_veros_lib
-echo "PYTHONPATH=$PYTHONPATH"
-python3 -c "${cmd}"
-time python3 $orig_dir/main.py                       \
-    --total-simulation-days $simulation_days         \
-    --checkpoint-interval-in-days 30                 \
-    --simulation-output-root $simulation_output_root \
-    --simulation-name test01_original_run                          
+sim_name_diff=test01_differentiable_run_${sim_years}-years
+sim_name_orig=test01_original_run_${sim_years}-years
+
 
 echo "========== Differentiable Run =========="
 export PYTHONPATH=$diff_veros_lib
@@ -56,14 +52,25 @@ python3 -c "${cmd}"
 time python3 $diff_dir/main.py                       \
     --total-simulation-days $simulation_days         \
     --simulation-output-root $simulation_output_root \
-    --simulation-interval-days 30                    \
-    --checkpoint-interval 12                         \
-    --simulation-name test01_differentiable_run                          
+    --simulation-interval-days 360                   \
+    --checkpoint-interval 100                        \
+    --simulation-name $sim_name_diff
+
+echo "========== Original Run =========="
+export PYTHONPATH=$orig_veros_lib
+echo "PYTHONPATH=$PYTHONPATH"
+python3 -c "${cmd}"
+time python3 $orig_dir/main.py                       \
+    --total-simulation-days $simulation_days         \
+    --checkpoint-interval-in-days 360                 \
+    --simulation-output-root $simulation_output_root \
+    --simulation-name $sim_name_orig
+
 
 echo "========== Compare runs =========="
 python3 plot_output.py \
-    --simulation-differentiable $simulation_output_root/test01_differentiable_run \
-    --simulation-original       $simulation_output_root/test01_original_run       
+    --simulation-differentiable $simulation_output_root/$sim_name_diff \
+    --simulation-original       $simulation_output_root/$sim_name_orig 
 
 
 
