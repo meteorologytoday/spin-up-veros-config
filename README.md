@@ -1,5 +1,6 @@
+# Description
 
-
+This repo is used to develope method to spinup the ocean efficiently using differentiable method. The outcome will be submitted to the [Ocean Model Spin Up Competition](https://past2future.org/2026/09/11/ocean-model-spin-up-competition/) by 2027 March 1st.
 
 # Install Two Veros
 
@@ -21,3 +22,15 @@ Run 1000-years to ensure two runs are the same.
 ```
 bash runs/test01_confirm_two_runs_are_the_same/run.sh 
 ```
+
+# Plan
+
+1. [x] (Dec 10) Upgrade JAX-ESM
+2. [x] (Dec 15) Check if jem run is identical to the original runs using jittable veros.
+3. [ ] (      ) Code up GMRES (by Dec 25)
+4. [ ] (      ) Setup algorithm to find solution (by Dec 30)
+5. [ ] (      ) Test different strategies for convergence (by 2027 Jan 31)
+
+# Miscellaneous
+
+- Routine record of progress: [DOCUMENT.md](./DOCUMENT.md)
