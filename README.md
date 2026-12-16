@@ -31,6 +31,10 @@ bash runs/test01_confirm_two_runs_are_the_same/run.sh
 4. [ ] (      ) Setup algorithm to find solution (by Dec 30)
 5. [ ] (      ) Test different strategies for convergence (by 2027 Jan 31)
 
+
+Also, consider evaluating the `J(x)·v ≈ [F(x + εv) − F(x)] / ε` to assess the benefit of differentiable model in such method.
+
+
 # Miscellaneous
 
 - Routine record of progress: [DOCUMENT.md](./DOCUMENT.md)
