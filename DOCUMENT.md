@@ -1,6 +1,6 @@
 # 2026-12-16
 
-- `plot_output.py` now plots mean T S and the distances between differentiable and original runs.
+- `plot_output.py` now plots mean T S and the distances between differentiable and original runs. I also put a [resulting plot](./runs/test01_confirm_two_runs_are_the_same/test01_results.png) in the same folder to show my current differentiable and original runs are essentially the same.
 - I studied Generalized Minimal Resedual Method [GMRES](https://en.wikipedia.org/wiki/Generalized_minimal_residual_method). The essense of it is to use vectors spanned by Krylov space generated with `r = Jx - b`, to minimize residual. The nesting property of Krylov space ($ K_{k} \in K_{k+1} $) gurantees that the residue can only be the same or better when using more Krylov generated vectors.
 
 
