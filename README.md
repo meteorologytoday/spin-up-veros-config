@@ -1,6 +1,6 @@
 # Description
 
-This repo is used to develope method to spinup the ocean efficiently using differentiable method. The outcome will be submitted to the [Ocean Model Spin Up Competition](https://past2future.org/2026/09/11/ocean-model-spin-up-competition/) by 2027 March 1st.
+This repo aims to spin up the ocean model efficiently using differentiable methods. The outcome will be submitted to the [Ocean Model Spin Up Competition](https://past2future.org/2026/09/11/ocean-model-spin-up-competition/) by 2027 March 1st.
 
 # Install Two Veros
 
@@ -30,11 +30,11 @@ bash runs/test01_confirm_two_runs_are_the_same/run.sh
 3. [ ] (      ) Code up GMRES (by Dec 25)
 4. [ ] (      ) Setup algorithm to find solution (by Dec 30)
 5. [ ] (      ) Test different strategies for convergence (by 2027 Jan 31)
-
-
+6. 
 Also, consider evaluating the `J(x)·v ≈ [F(x + εv) − F(x)] / ε` to assess the benefit of differentiable model in such method.
 
 
 # Miscellaneous
-
 - Routine record of progress: [DOCUMENT.md](./DOCUMENT.md)
+- Papers
+  1. [Merlis, Timothy M., and Samar Khatiwala. 2008. “Fast Dynamical Spin-up of Ocean General Circulation Models Using Newton–Krylov Methods.” Ocean Modelling 21 (3–4): 97–105.](https://doi.org/10.1016/j.ocemod.2007.12.001)
