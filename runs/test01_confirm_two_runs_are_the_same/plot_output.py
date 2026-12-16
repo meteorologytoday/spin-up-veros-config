@@ -91,7 +91,7 @@ for name, ds in data.items():
 del data
 
 
-fig, ax = plt.subplots(len(varnames), 3, figsize=(8, 6), squeeze=False)
+fig, ax = plt.subplots(len(varnames), 2, figsize=(8, 6), squeeze=False)
 fig.suptitle("Verify the difference between two runs")
 
 for name in ["diff", "orig"]:
@@ -104,16 +104,18 @@ for i, varname in enumerate(varnames):
     print("Plotting the distance norm2 of two runs")
     _ax = ax[i, 1]
     _ax.plot(processed_data[varname]["dist"]["norm2"],    label="$ \\left| \\cdot \\right|_2 $")
+    _ax.plot(processed_data[varname]["dist"]["norm_inf"], label="$ \\left| \\cdot \\right|_{\\infty} $")
     _ax.set_yscale("log")
-    _ax.set_title(f"Distances of Variable name: {varname}")
+    _ax.set_title(f"Distances: {varname}")
 
+"""
 for i, varname in enumerate(varnames):
     print("Plotting the distance norm_inf of two runs")
     _ax = ax[i, 2]
     _ax.plot(processed_data[varname]["dist"]["norm_inf"], label="$ \\left| \\cdot \\right|_{\\infty} $")
     _ax.set_yscale("log")
     _ax.set_title(f"Distances of Variable name: {varname}")
-
+"""
 
 for _ax in ax.flatten():
     _ax.legend()

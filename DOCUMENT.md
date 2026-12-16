@@ -1,3 +1,9 @@
+# 2026-12-16
+
+- `plot_output.py` now plots mean T S and the distances between differentiable and original runs.
+- I studied Generalized Minimal Resedual Method [GMRES](https://en.wikipedia.org/wiki/Generalized_minimal_residual_method). The essense of it is to use vectors spanned by Krylov space generated with `r = Jx - b`, to minimize residual. The nesting property of Krylov space ($ K_{k} \in K_{k+1} $) gurantees that the residue can only be the same or better when using more Krylov generated vectors.
+
+
 # 2026-12-15
 Start to code GMRES algorithm.
 Run a 1000-year run.
