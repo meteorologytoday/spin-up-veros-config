@@ -1,3 +1,8 @@
+# 2026-12-17
+
+- Code up Arnoli iteration in `GMRES.py`. Still need to compute Hessenberg matrix to be complete.
+
+
 # 2026-12-16
 
 - `plot_output.py` now plots mean T S and the distances between differentiable and original runs. I also put a [resulting plot](./runs/test01_confirm_two_runs_are_the_same/test01_results.png) in the same folder to show my current differentiable and original runs are essentially the same.
