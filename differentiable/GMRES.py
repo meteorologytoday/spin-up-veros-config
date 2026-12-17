@@ -1,6 +1,48 @@
 import jax
 import jax.numpy as jnp
 
+import numpy.linalg.norm as norm
+import numpy.inner as inner
+
+# Code up:
+#
+# 1. Arnoldi Algorithm
+# 2. Hessenberg Matrix
+# 3. Solve minimization of residue using QR decomposition
+
+def ArnoliProcess(
+    seed_v,
+    krylov_action_function, # v |-> Jv
+    number_of_basis: int,
+):
+    seed_v_norm = norm(seed_v)
+    if not np.isfinite(seed_v_norm) or seed_v_norm == 0.0:
+        raise ValueError("The seed vector v has a length of zero. This is not acceptable.")
+    basis = [ seed_v / norm(seed_v) ]
+
+    for i in range(number_of_basis - 1):
+        v = basis[-1]
+        Jv = krylov_action_function(v)
+        Jv_norm_before = norm(Jv) 
+        for j in range(len(basis)):
+            prev_v = basis[j]
+            Jv -= inner(Jv, prev_v) * prev_v
+        Jv_norm = norm(Jv) 
+        if not np.isfinite(Jv_norm):
+            raise Exception(f"At {i:d}-th iteration, the new basis vector has a non-finite length. This means Arnold Process failed.")
+        if Jv_norm < 1e-10 * Jv_norm_before:
+            print(f"Warning: At {i:d}-th iteration, the new basis vector is zero. This means we do not have unresolved space. Terminate early.")
+            break
+
+        basis.append(Jv / Jv_norm)
+
+    return basis 
+    
+    
+    
+    
+    
+
 
 
 @dataclass
@@ -9,7 +51,11 @@ class GMRES:
     JF_v           # Jacobian of target function multiplying the direction
     tolerance      # Tolerance of Newton-Krylov method
     
-    def solve(self, x_0):
+    def solve(
+        self,
+        x_0,
+        n:int,
+    ):
        
         # GMRES 
         # Step 1: First vector. Take the residual r₀ = −F(x) and normalize it: v₁ = r₀ / ‖r₀‖. That's the first v you multiply by J.
@@ -18,12 +64,18 @@ class GMRES:
         v_1 = r_0 / norm(r_0)
         
         # Step 2: Next vector. Compute w = J·v₁ with the finite difference, w ≈ [F(x + εv₁) − F(x)] / ε. This is where differentiability comes in.
-        
-        w = JF_v(v)
-        
         # Step 3: Orthogonalize. Use Gram–Schmidt (the Arnoldi process) to subtract from w its components along the earlier v's. Normalize what's left to get v₂, and store the projection coefficients in a small Hessenberg matrix H.
-
         # Step 4: Repeat. Feed v₂ back into step 2 to get v₃, and so on. After k iterations you have k orthonormal vectors V = [v₁ … vₖ], and each one cost one F evaluation.
+        vector_v = []
+        _v = v_1
+        for i in range(n):
+            w = JF_v(_v)
+            for j in range(i):
+                w -= w dot vector_v[j]
+            vector_v.append(w / norm(w))
+
+        # Create Hessenberg matrix H
+        H = matrix(vector_v)
 
         # Step 5: Solve a small problem. Find the coefficients y that minimize ‖βe₁ − H·y‖, with β = ‖r₀‖. This is a (k+1)×k least-squares problem, so it's cheap.
 
