@@ -1,6 +1,4 @@
-import jax
-import jax.numpy as jnp
-
+import numpy as np
 import numpy.linalg.norm as norm
 import numpy.inner as inner
 
@@ -15,26 +13,37 @@ def ArnoliProcess(
     krylov_action_function, # v |-> Jv
     number_of_basis: int,
 ):
+    A = krylov_action_function
+    M = len(seed_v)
     seed_v_norm = norm(seed_v)
     if not np.isfinite(seed_v_norm) or seed_v_norm == 0.0:
         raise ValueError("The seed vector v has a length of zero. This is not acceptable.")
+    if number_of_basis < 2:
+        raise ValueError(f"The number_of_basis must be equal or greater than 2. Currently it is {number_of_basis:d}.")
     basis = [ seed_v / norm(seed_v) ]
 
+    H = np.zeros((M, number_of_basis))
     for i in range(number_of_basis - 1):
         v = basis[-1]
-        Jv = krylov_action_function(v)
-        Jv_norm_before = norm(Jv) 
+        Jv = A(v)
+        Jv_norm_before = norm(Jv)
         for j in range(len(basis)):
             prev_v = basis[j]
-            Jv -= inner(Jv, prev_v) * prev_v
+            removable_part_coefficient = inner(Jv, prev_v)
+            Jv -= removable_part_coefficient * prev_v
+            H[j, i] = removable_part_coefficient
+        
         Jv_norm = norm(Jv) 
+        H[i+1, i] = Jv_norm
+        
         if not np.isfinite(Jv_norm):
             raise Exception(f"At {i:d}-th iteration, the new basis vector has a non-finite length. This means Arnold Process failed.")
         if Jv_norm < 1e-10 * Jv_norm_before:
             print(f"Warning: At {i:d}-th iteration, the new basis vector is zero. This means we do not have unresolved space. Terminate early.")
             break
+        basis.append(Jv / Jv_norm)  # This is the column vectors of Q
 
-        basis.append(Jv / Jv_norm)
+    # Need to construct Hessenberg matrix H = Q^T_n  
 
     return basis 
     
