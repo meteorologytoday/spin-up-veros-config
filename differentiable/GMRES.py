@@ -25,7 +25,9 @@ def ArnoldiProcess(
 
     A = krylov_action_function
     seed_v_norm = norm(seed_v)
-    if not np.isfinite(seed_v_norm) or seed_v_norm == 0.0:
+    if not np.isfinite(seed_v_norm):
+        raise ValueError("Not all the components of seed vector v are finite. This is not acceptable.")
+    if seed_v_norm == 0.0:
         raise ValueError("The seed vector v has a length of zero. This is not acceptable.")
     if number_of_basis < 1:
         raise ValueError(f"The number_of_basis must be a positive integer. Currently it is {number_of_basis:d}.")
