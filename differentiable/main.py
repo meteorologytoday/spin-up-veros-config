@@ -24,6 +24,10 @@ parser.add_argument("--debug-mode", action="store_true", help="Turn on debug mod
 parser.add_argument("--do-not-average-time", action="store_true", help="Write instantaneous output instead of chunk averages.")
 parser.add_argument("--checkpoint-interval",type=int, help="Save a checkpoint every this many simulation intervals.", default=50)
 parser.add_argument("--h5-restart-file", type=str, help="The restart file of veros", default="")
+parser.add_argument("--forcing-file1", type=str, default="",
+                    help="Main forcing file (bathymetry, initial T/S, wind, q_net, sst). Empty: the setup's default.")
+parser.add_argument("--forcing-file2", type=str, default="",
+                    help="qnec file (Q3 only). Empty: the setup's default.")
 args = parser.parse_args()
 
 print(f"jem library is located at: {jem.__file__}")
@@ -57,6 +61,8 @@ model = build_model(
     start_datetime=start_datetime,
     coupling_timestep=coupling_timestep,
     restart_name=restart_name,
+    forcing_file1=args.forcing_file1,
+    forcing_file2=args.forcing_file2,
     debug_mode=args.debug_mode,
 )
 

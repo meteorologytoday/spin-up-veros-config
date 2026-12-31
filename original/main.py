@@ -12,6 +12,10 @@ parser.add_argument("--simulation-output-root", type=str, help="Simulation outpu
 parser.add_argument("--simulation-name", type=str, help="Simulation name for output", default="default")
 parser.add_argument("--checkpoint-interval-in-days", type=int, help="Save a checkpoint every this many simulation days.", default=360)
 parser.add_argument("--h5-restart-file", type=str, help="The restart file of veros", default="")
+parser.add_argument("--forcing-file1", type=str, default="",
+                    help="Main forcing file (bathymetry, initial T/S, wind, q_net, sst). Empty: the setup's default.")
+parser.add_argument("--forcing-file2", type=str, default="",
+                    help="qnec file (Q3 only). Empty: the setup's default.")
 args = parser.parse_args()
 
 print(f"Available devices: {jax.devices()}")
@@ -38,6 +42,8 @@ model = setup(
     str(output_dir / identifier),
     run_len,
     restart_name,
+    forcing_file1=args.forcing_file1,
+    forcing_file2=args.forcing_file2,
     snap_out_freq=snap_out_freq,
     restart_mode=(len(restart_name) > 0),
 )
