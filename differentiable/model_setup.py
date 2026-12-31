@@ -68,6 +68,8 @@ def build_model(
     start_datetime,
     coupling_timestep,
     restart_name:str = "",
+    forcing_file1=None,
+    forcing_file2=None,
     debug_mode=False,
 ):
     """Build the Veros-only system
@@ -81,6 +83,8 @@ def build_model(
 
     ocn_model = GlobalFourDegreeSetup(
         restart_name=restart_name,
+        forcing_file1=forcing_file1,
+        forcing_file2=forcing_file2,
     )
     ocn_model.setup()
     ocn_component = VerosComponent(ocn_model)
@@ -137,7 +141,6 @@ def build_model(
     model = Coupler(
         components=dict(
             ocn=ocn_component,
-
         ),
         exchangers=dict(mapper=interaction),
         coupling_timestep=coupling_timestep,
