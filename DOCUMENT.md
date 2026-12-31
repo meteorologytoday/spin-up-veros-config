@@ -1,3 +1,9 @@
+# 2026-12-31
+
+- Code `gmres_veros.py`. It has functions t convert between veros state and GMRES state.
+
+It turns out there are 7 variables: T, S, U, V, Psi, TKE, EKE. I think it would be interesting to test if we can use less variables to find the equilibrium. For example, TKE is probably a fast process, such that we can ignore it because it is largely dependent on other variables.
+
 # 2026-12-17
 
 - Code up Arnoli iteration in `GMRES.py`. Still need to compute Hessenberg matrix to be complete.

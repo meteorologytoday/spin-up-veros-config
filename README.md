@@ -28,8 +28,9 @@ bash runs/test01_confirm_two_runs_are_the_same/run.sh
 1. [x] (Dec 10) Upgrade JAX-ESM
 2. [x] (Dec 15) Check if jem run is identical to the original runs using jittable veros.
 3. [x] (Dec 26) Code up GMRES (by Dec 25)
-4. [ ] (      ) Setup algorithm to find solution (by Dec 30)
-5. [ ] (      ) Test different strategies for convergence (by 2027 Jan 31)
+4. [ ] (      ) Setup algorithm to find solution (by Jan 4)
+5. [ ] (      ) Create some idealize problems to solve for equilibrium, including polar-capped earth and one-ridge (by Jan 11)
+6. [ ] (      ) Test different strategies for convergence (by 2027 Jan 31)
 
 Also, consider evaluating `J(x)·v ≈ [F(x + εv) − F(x)] / ε` to assess the benefit of differentiable model in such method.
 
