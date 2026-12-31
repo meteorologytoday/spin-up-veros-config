@@ -62,8 +62,8 @@ class GlobalFourDegreeSetup(VerosSetup):
         id,
         runlen,
         restart_name,
-        forcing_file1=script_dir/"forcing_4deg_global_annual_mean.nc",
-        forcing_file2=script_dir/"ecmwf_4deg_monthly_nc4.nc",
+        forcing_file1=None,
+        forcing_file2=None,
         snap_out_freq=86400 * 360,
         restart_mode=True,
         **kwargs,
@@ -75,8 +75,9 @@ class GlobalFourDegreeSetup(VerosSetup):
         self.restart_mode = restart_mode
         self.restart_name = restart_name
         self.snap_out_freq = snap_out_freq
-        self.forcing_file1 = forcing_file1
-        self.forcing_file2 = forcing_file2
+        self.forcing_file1 = forcing_file1 or script_dir / "forcing_4deg_global_annual_mean.nc"
+        self.forcing_file2 = forcing_file2 or script_dir / "ecmwf_4deg_monthly_nc4.nc"
+
 
 
     @veros_routine
