@@ -62,6 +62,8 @@ class GlobalFourDegreeSetup(VerosSetup):
         id,
         runlen,
         restart_name,
+        forcing_file1=script_dir/"forcing_4deg_global_annual_mean.nc",
+        forcing_file2=script_dir/"ecmwf_4deg_monthly_nc4.nc",
         snap_out_freq=86400 * 360,
         restart_mode=True,
         **kwargs,
@@ -73,6 +75,9 @@ class GlobalFourDegreeSetup(VerosSetup):
         self.restart_mode = restart_mode
         self.restart_name = restart_name
         self.snap_out_freq = snap_out_freq
+        self.forcing_file1 = forcing_file1
+        self.forcing_file2 = forcing_file2
+
 
     @veros_routine
     def set_parameter(self, state):
@@ -163,7 +168,7 @@ class GlobalFourDegreeSetup(VerosSetup):
         )
 
     def _read_forcing(self, var):
-        with h5netcdf.File(script_dir / "forcing_4deg_global_annual_mean.nc", "r") as infile:
+        with h5netcdf.File(self.forcing_file1, "r") as infile:
             var_obj = infile.variables[var]
             if var in ["q_net", "sst", "sss", "tau_x", "tau_y"]:
                 return npx.array(var_obj)[npx.newaxis].T
@@ -267,7 +272,7 @@ class GlobalFourDegreeSetup(VerosSetup):
         vs.tauy = update(vs.tauy, at[2:-2, 2:-2, :], self._read_forcing("tau_y"))
 
         # heat flux
-        with h5netcdf.File(script_dir / "ecmwf_4deg_monthly_nc4.nc", "r") as ecmwf_data:
+        with h5netcdf.File(self.forcing_file2, "r") as ecmwf_data:
             qnec_var = ecmwf_data.variables["Q3"]
             qnec_var = npx.array(qnec_var).mean(axis=0)[npx.newaxis].T
             vs.qnec = update(vs.qnec, at[2:-2, 2:-2, :], qnec_var)
