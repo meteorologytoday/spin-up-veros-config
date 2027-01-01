@@ -1,3 +1,8 @@
+# 2027-01-01
+
+- Finish a version of `gmres_veros.py`. Claude found that there are variables veros does not recompute when step function is called. This causes extra work to set the veros state correctly. See `notes/gmres_reset_diagnosed_variables.md`. 
+- Coded `main_GMRES.py` and `run_veros_GMRES.sh` to do a very naive GMRES search for an equilibrium state. I think the hybrid method can be a way to go: each iteration is a forward run of N years, followed by a GMRES search. This way, I can navigate the region of non-smooth hyperplanes where GMRES performs poorly.
+
 # 2026-12-31
 
 - Code `gmres_veros.py`. It has functions t convert between veros state and GMRES state.
