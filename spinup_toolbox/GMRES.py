@@ -76,6 +76,7 @@ def GMRES_solve(
     JF_v,              # Jacobian of target function multiplying the direction
     tolerance: float,  # Tolerance of Newton-Krylov method
     max_iteration: int,
+    verbose: bool=False,
 ):
 
     # One step GMRES 
@@ -109,13 +110,16 @@ def GMRES_solve(
     true_residue = norm(pre_evaluated_F)
     number_of_iterations = 0
     successful = bool(true_residue < tolerance)
+    verbose and print(f"Before GMRES, true residue: {true_residue:e}")
     while true_residue >= tolerance:
         number_of_iterations += 1
-        updated_x, _ = _one_step(_x, n, F, JF_v, pre_evaluated_F)
+        verbose and print(f"Doing GMRES step {number_of_iterations:d}")
+        updated_x, linear_residue = _one_step(_x, n, F, JF_v, pre_evaluated_F)
         
         _x = updated_x
         pre_evaluated_F = F(_x)
         true_residue = norm(pre_evaluated_F)
+        verbose and print(f"Linear residue: {linear_residue: e}, true residue: {true_residue:e}")
         if true_residue < tolerance:
             successful = True
             break
