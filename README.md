@@ -29,6 +29,8 @@ bash runs/test01_confirm_two_runs_are_the_same/run.sh
 2. [x] (Dec 15) Check if jem run is identical to the original runs using jittable veros.
 3. [x] (Dec 26) Code up GMRES (by Dec 25)
 4. [ ] (      ) Setup algorithm to find solution (by Jan 4)
+   - [x] (Jan  1) Naive version: a spinup, then GMRES search
+   - [ ] (      ) Report the trajectory of the search process
 5. [ ] (      ) Create some idealize problems to solve for equilibrium, including polar-capped earth and one-ridge (by Jan 11)
 6. [ ] (      ) Test different strategies for convergence (by 2027 Jan 31)
 
